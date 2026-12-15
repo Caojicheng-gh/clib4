@@ -671,6 +671,11 @@ struct _clib4 {
      * structure that holds it must go away with the program. */
     struct tm __localtime_tm;
     struct tm __gmtime_tm;
+
+    /* errno is per thread (POSIX): libpthread sets this to a function that
+     * gives the calling thread's own errno, or NULL for the main process and
+     * any task that is no pthread; those use _errno above. */
+    int *(*__thread_errno_hook)(void);
 };
 
 #ifndef __getClib4
