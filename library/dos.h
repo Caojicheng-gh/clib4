@@ -671,6 +671,10 @@ struct _clib4 {
      * structure that holds it must go away with the program. */
     struct tm __localtime_tm;
     struct tm __gmtime_tm;
+
+    /* The task priority before libOpen() applied __priority, put back by
+     * libClose(). Only valid if __priority is in the range -128..127. */
+    int __old_priority;
 };
 
 #ifndef __getClib4
