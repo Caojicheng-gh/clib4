@@ -245,8 +245,11 @@ void stdio_file_init(void) {
         /* Allocate the per-process iob struct for this stream */
         {
             struct iob *fp = calloc(1, sizeof(struct iob));
-            if (fp == NULL)
+            if (fp == NULL) {
+                __delete_semaphore(stdio_lock);
+                __delete_mutex(fd_lock);
                 goto out;
+            }
             __clib4->__sf[i] = fp;
         }
 
