@@ -155,7 +155,7 @@ out:
     return (result);
 }
 
-void stdio_file_init(void) {
+BOOL stdio_file_init(void) {
     APTR stdio_lock;
     APTR fd_lock;
     BPTR default_file;
