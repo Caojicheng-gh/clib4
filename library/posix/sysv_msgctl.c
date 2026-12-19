@@ -19,7 +19,6 @@ static void msg_destroy(struct msqid_ds *qi) {
             m=m->Next;
             FreeVec(rm);
         }
-        ReleaseSemaphore(qi->Lock);
         FreeSysObject(ASOT_SEMAPHORE,qi->Lock);
         FreeSysObject(ASOT_LIST,qi->WList);
         FreeSysObject(ASOT_LIST,qi->RList);
@@ -60,6 +59,8 @@ _msgctl(int qid, int cmd, struct msqid_ds *buf) {
                 /* Schedule all tasks waiting on this queue so they can fail. */
                 WakeList(qi->WList);
                 WakeList(qi->RList);
+                /* The queue lock is only ever obtained with the map lock held, which we keep
+                 * until the queue is gone, so nobody can take it between here and its free. */
                 ReleaseSemaphore(qi->Lock);
                 /* And remove the queue. */
                 IPCRmId(&res->msgcx.keymap, qid, (void (*)(struct IPCGeneric *)) msg_destroy);
