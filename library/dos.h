@@ -671,6 +671,11 @@ struct _clib4 {
      * structure that holds it must go away with the program. */
     struct tm __localtime_tm;
     struct tm __gmtime_tm;
+
+    /* Counts the signals delivered to a handler of this program. A call
+     * that waits in a loop (a blocking pipe read or write) notes it before
+     * it waits and fails with EINTR when it has changed. */
+    volatile uint32_t __signals_caught;
 };
 
 #ifndef __getClib4
