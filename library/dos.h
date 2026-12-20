@@ -676,6 +676,14 @@ struct _clib4 {
      * gives the calling thread's own errno, or NULL for the main process and
      * any task that is no pthread; those use _errno above. */
     int *(*__thread_errno_hook)(void);
+
+    /* Where bsdsocket.library writes its errno once the stack sets errno
+     * through the error hook instead (__thread_safe_errno_h_errno). The
+     * stack writes this variable after every call, failed or not, from
+     * every task that shares the program's socket base, so it must not be
+     * any task's errno. Nothing reads it. Kept last so that no existing
+     * field changes offset. */
+    LONG __socket_errno_sink;
 };
 
 #ifndef __getClib4
