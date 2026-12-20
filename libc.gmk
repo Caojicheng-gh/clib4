@@ -1051,7 +1051,8 @@ C_LIB := \
 	unistd/getopt.o \
 	unistd/getopt_long.o \
 	socket/in6addr_any.o \
-	socket/in6addr_loopback.o
+	socket/in6addr_loopback.o \
+	socket/ns_flagdata.o
 
 
 SOURCES_SHARED = $(addprefix $(OUT_SHARED)/, $(C_LIB))
